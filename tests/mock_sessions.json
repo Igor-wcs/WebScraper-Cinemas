@@ -1,0 +1,24 @@
+[
+    {
+        "date": "2026-05-08",
+        "dayOfWeek": "Sexta-feira",
+        "movies": [
+            {
+                "title": "Test Movie",
+                "rooms": [
+                    {
+                        "name": "Room 1",
+                        "sessions": [
+                            {
+                                "id": "TEST-123",
+                                "time": "14:00",
+                                "price": 30.0,
+                                "type": ["Dublado", "3D"]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+]
