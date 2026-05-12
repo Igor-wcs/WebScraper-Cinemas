@@ -133,19 +133,19 @@ class IngressoClient:
 
                         if raw_prices:
                             for p_item in raw_prices:
-                                tickets.append(
-                                    Ticket(
-                                        type=p_item.get("name", "Desconhecido"),
-                                        price=float(p_item.get("price", 0.0)),
+                                ticket_type = p_item.get("name", "Desconhecido")
+                                # Filter: Exclude half-price tickets (Meia, Meia-entrada, etc.)
+                                if "MEIA" not in ticket_type.upper():
+                                    tickets.append(
+                                        Ticket(
+                                            type=ticket_type,
+                                            price=float(p_item.get("price", 0.0)),
+                                        )
                                     )
-                                )
                         else:
                             base_price = float(s.get("price", 0.0))
                             if base_price > 0:
                                 tickets.append(Ticket(type="Inteira", price=base_price))
-                                tickets.append(
-                                    Ticket(type="Meia", price=base_price / 2)
-                                )
                             else:
                                 tickets.append(
                                     Ticket(type="Preço não informado", price=0.0)
