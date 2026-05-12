@@ -67,6 +67,9 @@ def main():
 
         logger.success("Full extraction and persistence to SQL completed successfully.")
 
+        # 3. Final Export: Generate Parquet snapshot for analytics
+        db.export_to_parquet()
+
     except Exception as e:
         logger.critical(f"Global scraper failure: {e}")
 

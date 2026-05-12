@@ -1,3 +1,4 @@
+import pandas as pd
 from loguru import logger
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
@@ -164,3 +165,21 @@ class DatabaseManager:
             raise
         finally:
             session.close()
+
+    def export_to_parquet(self, file_path: str = "data/ingresso.parquet"):
+        """Exports the consolidated view to a Parquet file for high-performance analytics."""
+        logger.info(f"Exporting data to Parquet: {file_path}")
+        try:
+            # Read from the consolidated view using pandas
+            df = pd.read_sql("SELECT * FROM vw_consolidated_prices", self.engine)
+
+            if df.empty:
+                logger.warning("No data found in the consolidated view to export.")
+                return
+
+            # Export to Parquet with snappy compression
+            df.to_parquet(file_path, engine="pyarrow", compression="snappy", index=False)
+            logger.success(f"Successfully exported {len(df)} rows to {file_path}")
+        except Exception as e:
+            logger.error(f"Failed to export to Parquet: {e}")
+            raise

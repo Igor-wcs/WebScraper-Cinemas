@@ -208,7 +208,7 @@ Isso garante a resiliência do pipeline, evita bloqueios de IP e respeita os lim
 ## 🚀 Roadmap de Evolução (ML & Ops)
 - [ ] **Price Prediction Model:** LSTM para prever flutuações de preços em feriados.
 - [ ] **Streamlit Dashboard:** Interface web para exploração dinâmica da View consolidada.
-- [ ] **Data Lake Integration:** Exportação de snapshots semanais para formato Parquet.
+- [X] **Data Lake Integration:** Exportação de snapshots semanais para formato Parquet.
 - [ ] **CI/CD Pipeline:** Execução automática de testes e relatórios de saúde via GitHub Actions.
 - [ ] **Melhorias** Aperfeiçoar a detecção de preços de Meia Entrada e/ ou promoções.
 
